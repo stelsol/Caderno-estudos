@@ -8,7 +8,9 @@ import { useState } from "react";
 
 export default function Cadernos() {
   const [opcoes, setOpcoes] = useState("Todas");
-
+  const CadernosFiltrados = cadernos.filter(
+    (caderno) => opcoes === "Todas" || caderno.assunto === opcoes,
+  );
   return (
     <section className=" flex  flex-col  gap-9  pt-2">
       <PageSection>
@@ -27,7 +29,7 @@ export default function Cadernos() {
         </div>
 
         <div className="w-full text-center grid grid-cols-3 gap-5 rounded-2xl   ">
-          {cadernos.map((card) => (
+          {CadernosFiltrados.map((card) => (
             <CardCaderno
               key={card.id}
               assunto={card.assunto}
