@@ -8,8 +8,11 @@ import { useState } from "react";
 
 export default function Cadernos() {
   const [opcoes, setOpcoes] = useState("Todas");
-  const CadernosFiltrados = cadernos.filter(
-    (caderno) => opcoes === "Todas" || caderno.assunto === opcoes,
+  const [busca, setBusca] = useState("");
+  const cadernosFiltrados = cadernos.filter(
+    (caderno) =>
+      (opcoes === "Todas" || caderno.assunto === opcoes) &&
+      caderno.title.toLowerCase().includes(busca.toLowerCase()),
   );
   return (
     <section className=" flex  flex-col  gap-9  pt-2">
@@ -25,11 +28,13 @@ export default function Cadernos() {
             icon={<IoSearch />}
             areaEscolhida={opcoes}
             mudarArea={setOpcoes}
+            textoBusca={busca}
+            mudarBusca={setBusca}
           />
         </div>
 
         <div className="w-full text-center grid grid-cols-3 gap-5 rounded-2xl   ">
-          {CadernosFiltrados.map((card) => (
+          {cadernosFiltrados.map((card) => (
             <CardCaderno
               key={card.id}
               assunto={card.assunto}
