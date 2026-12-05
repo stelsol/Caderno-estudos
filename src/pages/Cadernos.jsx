@@ -3,6 +3,7 @@ import cadernos from "../data/cadernos.json";
 import PageHeader from "../componentes/PageHeader/PageHeader";
 import PageSection from "../componentes/PageSection/PageSection";
 import CardBusca from "../componentes/CardBusca/CardBusca";
+import NaoExite from "../componentes/NaoExiste/NaoExiste";
 import { IoSearch } from "react-icons/io5";
 import { useState } from "react";
 
@@ -33,6 +34,7 @@ export default function Cadernos() {
           />
         </div>
 
+        {cadernosFiltrados.length === 0 && <NaoExite />}
         <div className="w-full text-center grid grid-cols-3 gap-5 rounded-2xl   ">
           {cadernosFiltrados.map((card) => (
             <CardCaderno
